@@ -35,18 +35,26 @@ Copia `.env.example` a `.env` y completa tus credenciales:
 
 ```env
 VITE_WHATSAPP_NUMBER=519XXXXXXXX
-VITE_SUPABASE_URL=[https://tu-proyecto.supabase.co](https://tu-proyecto.supabase.co)
+VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
 VITE_SUPABASE_ANON_KEY=tu_clave_publica_anon
+```
 
+*(En Vercel, configúralas en **Settings → Environment Variables**).*
+
+## Comandos
+
+```bash
 npm install        # instalar dependencias
 npm run dev        # servidor de desarrollo (http://localhost:5173)
 npm run build      # compilar para producción (carpeta dist/)
 npm run preview    # ver la versión compilada
 npm run lint       # revisar el código con ESLint
+```
 
+## Estructura del proyecto
 
-├── docs/
-│   └── arquitectura-mich-istore.png  Diagrama general de arquitectura
+```text
+├── Arquitectura General del Sistema - Mich iStore.jpeg
 ├── index.html                        Estructura principal y SEO
 ├── public/                           Archivos estáticos (favicon)
 ├── src/
@@ -67,23 +75,30 @@ npm run lint       # revisar el código con ESLint
 ├── postcss.config.js
 ├── vite.config.js
 └── eslint.config.js
-
+```
 
 ## Gestión de catálogo, costos y ajustes
-El inventario se gestiona de forma dinámica desde el Panel Administrativo autenticado con Supabase Auth:
-Crear, editar o eliminar iPhones (modelo, capacidad, color, batería, precio, stock, visibilidad y destacados).
-Subir y eliminar fotografías directamente en Supabase Storage (bucket: productos).
-Registrar costos y ventas para visualizar el resumen de ganancias.
-Configurar el tipo de cambio y parámetros generales desde la tabla ajustes.
+
+El inventario se gestiona de forma dinámica desde el **Panel Administrativo** autenticado con Supabase Auth:
+- Crear, editar o eliminar iPhones (modelo, capacidad, color, batería, precio, stock, visibilidad y destacados).
+- Subir y eliminar fotografías directamente en Supabase Storage (`bucket: productos`).
+- Registrar costos y ventas para visualizar el resumen de ganancias.
+- Configurar el tipo de cambio y parámetros generales desde la tabla `ajustes`.
 
 ## Configuración de Supabase (Backend)
+
 El proyecto espera la siguiente estructura en Supabase:
-Tablas PostgreSQL: productos, costos y ajustes.
-Storage: Un bucket público llamado productos.
-Seguridad (RLS): Habilitar Row Level Security para permitir lectura pública del catálogo y restringir inserción, edición y borrado únicamente al administrador autenticado.
+- **Tablas PostgreSQL:** `productos`, `costos` y `ajustes`.
+- **Storage:** Un bucket público llamado `productos`.
+- **Seguridad (RLS):** Habilitar Row Level Security para permitir lectura pública del catálogo y restringir inserción, edición y borrado únicamente al administrador autenticado.
 
 ## Publicar en Vercel
-Sube el proyecto a un repositorio de GitHub.
-En vercel.com: Add New → Project e importa el repositorio.
-Configura las variables de entorno (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_WHATSAPP_NUMBER).
-Vercel detecta Vite automáticamente (Build: npm run build, Output: dist). Pulsa Deploy.
+
+1. Sube el proyecto a un repositorio de GitHub.
+2. En [vercel.com](https://vercel.com): **Add New → Project** e importa el repositorio.
+3. Configura las variables de entorno (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_WHATSAPP_NUMBER`).
+4. Vercel detecta Vite automáticamente (Build: `npm run build`, Output: `dist`). Pulsa **Deploy**.
+
+## Pendiente al publicar
+
+En `index.html`, `og:image` y el campo `url` del JSON-LD apuntan a `michistore-omega.vercel.app`. Cámbialos por tu dominio final y agrega la imagen de vista previa.
