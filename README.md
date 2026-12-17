@@ -69,31 +69,21 @@ npm run lint       # revisar el código con ESLint
 └── eslint.config.js
 
 
-Gestión de catálogo, costos y ajustes
+## Gestión de catálogo, costos y ajustes
 El inventario se gestiona de forma dinámica desde el Panel Administrativo autenticado con Supabase Auth:
-
 Crear, editar o eliminar iPhones (modelo, capacidad, color, batería, precio, stock, visibilidad y destacados).
-
 Subir y eliminar fotografías directamente en Supabase Storage (bucket: productos).
-
 Registrar costos y ventas para visualizar el resumen de ganancias.
-
 Configurar el tipo de cambio y parámetros generales desde la tabla ajustes.
 
-Configuración de Supabase (Backend)
+## Configuración de Supabase (Backend)
 El proyecto espera la siguiente estructura en Supabase:
-
 Tablas PostgreSQL: productos, costos y ajustes.
-
 Storage: Un bucket público llamado productos.
-
 Seguridad (RLS): Habilitar Row Level Security para permitir lectura pública del catálogo y restringir inserción, edición y borrado únicamente al administrador autenticado.
 
-Publicar en Vercel
+## Publicar en Vercel
 Sube el proyecto a un repositorio de GitHub.
-
 En vercel.com: Add New → Project e importa el repositorio.
-
 Configura las variables de entorno (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_WHATSAPP_NUMBER).
-
 Vercel detecta Vite automáticamente (Build: npm run build, Output: dist). Pulsa Deploy.
