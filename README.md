@@ -1,55 +1,38 @@
-# Mich iStore — Landing page
+# Mich iStore
 
-Landing page de **Mich iStore**: iPhones nuevos y seminuevos importados de EE. UU., con la salud de batería a la vista y pedido por WhatsApp. Envíos a todo el Perú (Lima contraentrega; otros distritos y provincias por Shalom).
+Plataforma web de comercio electrónico y gestión para **Mich iStore**, dedicada a la comercialización de iPhones nuevos y seminuevos importados de EE. UU., con salud de batería visible y pedidos directos por WhatsApp. Envíos a todo el Perú (Lima contraentrega; otros distritos y provincias por Shalom).
 
-Hecha con **Vite** + **Tailwind CSS** + JavaScript vanilla.
+Construida con **HTML5**, **CSS3**, **JavaScript Vanilla (ES Modules)**, **Vite 5**, **Tailwind CSS 3.4** y **Supabase (BaaS)**.
+
+---
+
+## Arquitectura del sistema
+
+![Arquitectura General del Sistema - Mich iStore](./docs/arquitectura-mich-istore.png)
+
+El sistema se organiza en **cinco capas**:
+1. **Usuarios:** Clientes (navegador web) y Administrador (panel privado autenticado).
+2. **Frontend / Presentación:** Aplicación web dividida en *Tienda Pública* (catálogo, destacados, detalle, visor de fotos y pedidos por WhatsApp) y *Panel Administrativo* (CRUD de productos, imágenes, stock, costos, ventas, ganancias y tipo de cambio).
+3. **Lógica de aplicación e integración:** Módulos en `src/` para inicialización de Supabase, consumo de API, cálculos financieros y generación de enlaces `wa.me`.
+4. **Backend como Servicio (Supabase):**
+   - **Auth:** Autenticación y gestión de sesión del administrador.
+   - **Database (PostgreSQL):** Tablas `productos`, `costos` y `ajustes`.
+   - **Storage:** Bucket `productos` para almacenamiento y URLs públicas de fotografías.
+   - **Seguridad:** Variables de entorno y políticas RLS (Row Level Security).
+5. **Servicios externos y despliegue:** WhatsApp (`wa.me`), GitHub (control de versiones) y Vercel (hosting y CI/CD).
+
+---
 
 ## Requisitos
 
 - Node.js 18 o superior
+- Cuenta y proyecto configurado en **Supabase**
 
-## Comandos
+## Variables de entorno
 
-```bash
-npm install        # instalar dependencias
-npm run dev        # servidor de desarrollo (http://localhost:5173)
-npm run build      # compilar para producción (carpeta dist/)
-npm run preview    # ver la versión compilada
-npm run lint       # revisar el código con ESLint
-```
+Copia `.env.example` a `.env` y completa tus credenciales:
 
-## Estructura
-
-```
-├── index.html            Estructura de la página y SEO
-├── public/               Archivos estáticos (favicon)
-├── src/
-│   ├── main.js           Punto de entrada
-│   ├── config.js         Número de WhatsApp y nombre de la tienda
-│   ├── data/equipos.js   Equipos en stock  ← aquí se editan los iPhone y precios
-│   ├── components/       Catálogo, destacado, modal, menú, ilustración
-│   ├── utils/            Formato de precios y enlaces de WhatsApp
-│   └── styles/           CSS dividido por secciones (main.css los importa)
-├── tailwind.config.js
-├── postcss.config.js
-├── vite.config.js
-└── eslint.config.js
-```
-
-## Cómo actualizar el catálogo
-
-Edita `src/data/equipos.js`: agrega, quita o cambia equipos (modelo, capacidad, color, batería, precio y estado). La página los ordena sola de menor a mayor precio.
-
-## Cambiar el número de WhatsApp
-
-Copia `.env.example` a `.env` y cambia `VITE_WHATSAPP_NUMBER` (código de país + número, sin `+`). En Vercel se configura en *Settings → Environment Variables*.
-
-## Publicar en Vercel
-
-1. Sube el proyecto a un repositorio de GitHub.
-2. En vercel.com: **Add New → Project** e importa el repositorio.
-3. Vercel detecta Vite solo (Build: `npm run build`, Output: `dist`). Pulsa **Deploy**.
-
-## Pendiente al publicar
-
-En `index.html`, `og:image` y el campo `url` del JSON-LD apuntan a `michistore-omega.vercel.app`. Cámbialos por tu dominio final y agrega la imagen de vista previa.
+```env
+VITE_WHATSAPP_NUMBER=519XXXXXXXX
+VITE_SUPABASE_URL=[https://tu-proyecto.supabase.co](https://tu-proyecto.supabase.co)
+VITE_SUPABASE_ANON_KEY=tu_clave_publica_anon
