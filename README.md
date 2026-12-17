@@ -10,6 +10,21 @@ Construida con **HTML5**, **CSS3**, **JavaScript Vanilla (ES Modules)**, **Vite 
 
 <img width="2688" height="1512" alt="Arquitectura General del Sistema - Mich iStore" src="https://github.com/user-attachments/assets/8153f3f1-5bc1-4f87-b32d-47a236c6fb08" />
 
+## Flujo operativo
+
+Mich iStore integra el recorrido completo del cliente y la gestión administrativa en tiempo real con Supabase:
+
+1. El cliente ingresa a la tienda web y explora el catálogo de iPhones nuevos y seminuevos.
+2. Revisa los detalles clave del equipo: capacidad, color, salud de batería, estado y visor de fotografías.
+3. Selecciona el iPhone deseado y hace clic en el botón de contacto por WhatsApp.
+4. Se genera automáticamente un enlace `wa.me` con los datos del equipo para coordinar la compra o envío.
+5. El administrador inicia sesión de forma segura en el panel privado mediante Supabase Auth.
+6. Gestiona el inventario (CRUD) de productos, stock, precios, visibilidad y destacados en PostgreSQL.
+7. Sube fotografías de equipos y entregas a clientes en Supabase Storage (`bucket: productos`) asociando sus URLs públicas.
+8. Registra costos de importación, tipo de cambio, ventas y ganancias para el control financiero del negocio[cite: 27].
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/7e3f3e31-0239-4ffa-9c91-01351725380c" />
+
+
 
 El sistema se organiza en **cinco capas**:
 1. **Usuarios:** Clientes (navegador web) y Administrador (panel privado autenticado).
