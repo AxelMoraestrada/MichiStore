@@ -1,0 +1,15 @@
+/* ---------- Confianza ---------- */
+.trust { background: var(--niebla); border-block: 1px solid var(--linea); }
+.trust-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding-block: 34px; }
+.trust article { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 6px; align-items: center; }
+.trust svg { box-sizing: content-box; width: 22px; height: 22px; padding: 9px; background: var(--blanco); border: 1.5px solid var(--tinta); border-radius: 14px; fill: none; stroke: var(--tinta); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; grid-row: 1 / 3; align-self: start; }
+.trust h3 { font: 700 1rem/1.25 var(--f); align-self: end; }
+.trust p { grid-column: 2; align-self: start; color: var(--gris); font-size: .92rem; line-height: 1.55; }
+@media (max-width: 960px) { .trust-in { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .trust-in { grid-template-columns: 1fr; gap: 22px; } }
+
+/* ---------- Títulos y bandas ---------- */
+h2 { font: 800 clamp(2rem, 4vw, 3rem)/1.05 var(--f); letter-spacing: -.035em; }
+.intro { margin-top: 12px; max-width: 46ch; color: var(--gris); font-size: 1.05rem; line-height: 1.55; }
+.sec { padding-block: clamp(60px, 8vw, 110px); }
+.sec.alt, .cat { background: var(--niebla); }

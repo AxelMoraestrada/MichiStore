@@ -1,0 +1,49 @@
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero-in { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; padding-block: clamp(44px, 6vw, 96px); }
+.hero h1 { font: 800 clamp(2.7rem, 6.2vw, 5rem)/1 var(--f); letter-spacing: -.04em; text-wrap: balance; }
+.lead { margin-top: 24px; max-width: 46ch; color: var(--gris); font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.6; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+/* Entrada orquestada: una sola vez al cargar */
+@keyframes entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero h1 { animation: entra .7s cubic-bezier(.2, .7, .2, 1) both; }
+.hero .lead { animation: entra .7s .12s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-btns { animation: entra .7s .22s cubic-bezier(.2, .7, .2, 1) both; }
+.art-col { animation: entra .9s .15s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* El destacado ES el celular del logo: contorno grueso + ranura */
+.art { position: relative; isolation: isolate; display: grid; place-items: center; padding-block: 14px; }
+.art::before { /* celular fantasma que asoma por detrás */
+  content: ""; position: absolute; z-index: -1; inset: -2% 10% -2% 10%; border: 26px solid var(--fantasma); border-radius: 120px; transform: rotate(7deg);
+}
+.art::after { /* ranura fantasma */
+  content: ""; position: absolute; z-index: -1; top: 3%; left: 50%; width: 120px; height: 26px; border-radius: 999px; background: var(--fantasma); transform: translateX(-50%) rotate(7deg) translateX(40px);
+}
+.feat {
+  position: relative; width: min(100%, 390px); padding: 48px 14px 16px; border-radius: 56px;
+  background: var(--blanco); border: 9px solid var(--tinta);
+  box-shadow: 0 40px 70px -20px rgba(11, 11, 12, .3);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.feat::before { content: ""; position: absolute; top: 14px; left: 50%; translate: -50% 0; width: 92px; height: 20px; border-radius: 999px; background: var(--tinta); }
+.feat-k { color: var(--gris); font-size: .92rem; text-align: center; padding: 70px 0 90px; }
+#destacado .feat > .feat-k:not(:only-child) { padding: 6px 6px 0; text-align: left; font-size: .8rem; font-weight: 700; letter-spacing: .02em; color: var(--gris); }
+#destacado img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 32px; background: var(--niebla); }
+#destacado :is(h2, h3, .feat-t, .feat-n, .nombre) { padding-inline: 6px; font: 800 1.65rem/1.08 var(--f); letter-spacing: -.025em; color: var(--tinta); -webkit-text-fill-color: var(--tinta); }
+#destacado p { padding-inline: 6px; color: var(--gris); font-size: .95rem; }
+#destacado :is(.feat-p, .precio, .price) { font: 800 1.65rem/1 var(--f); letter-spacing: -.025em; color: var(--tinta); }
+#destacado div:has(> .btn) { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 4px; }
+#destacado .feat > .btn { align-self: flex-end; margin: 2px 6px 4px; }
+#destacado button:not(.btn) {
+  position: absolute; z-index: 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(255, 255, 255, .94); color: var(--tinta); border: 1px solid var(--linea); font-size: 1.15rem; line-height: 1;
+  box-shadow: 0 4px 14px rgba(11, 11, 12, .2); transition: background .2s, color .2s;
+}
+#destacado button:not(.btn):hover { background: var(--tinta); color: var(--blanco); }
+
+@media (max-width: 900px) {
+  .hero-in { grid-template-columns: 1fr; gap: 44px; }
+  .art { padding-bottom: 24px; }
+  .art::before { inset: 0 16%; }
+}

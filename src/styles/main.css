@@ -1,0 +1,19 @@
+/* Mich iStore — hoja de estilos principal.
+   Los @import van primero; después, las capas de Tailwind (preflight desactivado). */
+@import "./base.css";
+@import "./botones.css";
+@import "./header.css";
+@import "./hero.css";
+@import "./secciones.css";
+@import "./catalogo.css";
+@import "./informacion.css";
+@import "./dialogos.css";
+@import "./footer.css";
+@import "./widgets.css";
+@import "./comercial.css";
+@import "./origen.css";
+@import "./clientes.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

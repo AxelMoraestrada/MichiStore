@@ -1,0 +1,17 @@
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 30px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: 600 1rem/1 var(--f); text-decoration: none; color: var(--tinta);
+  background: var(--blanco); border: 1.5px solid var(--tinta);
+  transition: background .2s, color .2s, box-shadow .2s, transform .15s, border-color .2s;
+}
+.btn:hover { background: var(--tinta); color: var(--blanco); }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn.sm { min-height: 42px; padding: 0 22px; font-size: .92rem; }
+.btn.pri { background: var(--tinta); color: var(--blanco); }
+.btn.pri:hover { background: #2A2A2D; box-shadow: 0 10px 26px rgba(11, 11, 12, .28); }
+
+/* WhatsApp: único verde del sitio */
+[data-whatsapp].btn.pri, .hd-wa { background: var(--wa); border-color: var(--wa); color: #04210F; box-shadow: 0 8px 22px rgba(34, 197, 94, .35); }
+[data-whatsapp].btn.pri:hover, .hd-wa:hover { background: #2FD56E; border-color: #2FD56E; box-shadow: 0 12px 30px rgba(34, 197, 94, .5); }

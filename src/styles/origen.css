@@ -1,0 +1,42 @@
+/* ==========================================================
+   v5 — Origen: importación desde EE. UU.
+   ========================================================== */
+.origen { padding-block: clamp(64px, 8vw, 112px); }
+.origen-top { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.origen .intro { max-width: 46ch; }
+
+/* Ruta EE. UU. → Perú: el arco recuerda la órbita del logo */
+.ruta { width: 100%; height: auto; overflow: visible; }
+.ruta .arco { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-dasharray: 1 10; stroke-linecap: round; }
+.ruta .bandera-marco { fill: var(--blanco); stroke: var(--tinta); stroke-width: 2.5; }
+.ruta .bn { fill: var(--tinta); }
+.ruta .bb { fill: var(--blanco); }
+.ruta text { font: 700 15px var(--f); fill: var(--tinta); }
+.ruta .cel { fill: var(--blanco); stroke: var(--tinta); stroke-width: 3.5; }
+.ruta .rana { fill: var(--tinta); }
+.ruta .eme { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.origen-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+.ori-card { position: relative; display: flex; flex-direction: column; min-height: 310px; padding: 32px 30px 34px; overflow: hidden; border-radius: 34px; background: var(--niebla); }
+.ori-card h3 { font: 700 1.4rem/1.15 var(--f); letter-spacing: -.025em; }
+.ori-card p:not(.ori-n) { margin-top: 10px; max-width: 32ch; color: var(--gris); line-height: 1.6; }
+.ori-n { margin: 0 0 auto; padding-bottom: 32px; font: 800 7rem/.82 var(--f); letter-spacing: -.07em; color: transparent; -webkit-text-stroke: 2.5px var(--tinta); }
+.ori-ico { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: auto; border: 1.5px solid var(--tinta); border-radius: 19px; background: var(--blanco); }
+.ori-ico svg { width: 26px; height: 26px; fill: none; stroke: var(--tinta); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ori-card .ori-ico { margin-bottom: auto; }
+.ori-card h3 { margin-top: 32px; }
+.ori-n + h3 { margin-top: 0; }
+
+.ori-oscura { background: var(--tinta); color: var(--blanco); }
+.ori-oscura::after { content: ""; position: absolute; right: -34px; top: -56px; width: 150px; height: 260px; border: 14px solid rgba(255, 255, 255, .07); border-radius: 56px; transform: rotate(14deg); }
+.ori-oscura .ori-ico { background: transparent; border-color: rgba(255, 255, 255, .6); }
+.ori-oscura .ori-ico svg { stroke: var(--blanco); }
+.ori-oscura p:not(.ori-n) { color: #A1A1A6; }
+.ori-tag { position: relative; z-index: 1; align-self: flex-start; margin-top: 22px; padding: 8px 16px; border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 999px; font-size: .84rem; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .origen-top { grid-template-columns: 1fr; gap: 32px; }
+  .origen-cards { grid-template-columns: 1fr; margin-top: 40px; }
+  .ori-card { min-height: 240px; }
+  .ori-n { font-size: 5.5rem; }
+}

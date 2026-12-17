@@ -1,0 +1,54 @@
+/* ==========================================================
+   v4 — Capa comercial
+   ========================================================== */
+
+/* Barra de anuncio */
+.anuncio { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 0; padding: 10px 16px; background: var(--tinta); color: #E4E4E7; font-size: .84rem; font-weight: 500; letter-spacing: .005em; text-align: center; }
+.anuncio span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 16px; border-radius: 50%; background: #6E6E73; vertical-align: middle; }
+@media (max-width: 640px) { .anuncio span:nth-child(n + 3) { display: none; } }
+
+/* Hero comercial */
+.hero-pts { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--linea); max-width: 520px; }
+.hero-pts li { display: inline-flex; align-items: center; gap: 8px; color: var(--tinta); font-size: .94rem; font-weight: 600; }
+.hero-pts svg { width: 18px; height: 18px; fill: none; stroke: var(--tinta); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hero-btns { animation: entra .7s .22s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-pts { animation: entra .7s .32s cubic-bezier(.2, .7, .2, 1) both; }
+.art-col { position: relative; }
+.flota { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px 11px 14px; border-radius: 999px; background: var(--blanco); border: 1px solid var(--linea); box-shadow: 0 14px 34px rgba(11, 11, 12, .16); font-size: .9rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.flota svg { width: 20px; height: 20px; fill: none; stroke: var(--tinta); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.flota i { width: 10px; height: 10px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 0 4px rgba(34, 197, 94, .25); }
+.flota.f1 { left: -6%; top: 20%; }
+.flota.f2 { right: -4%; bottom: 14%; }
+@media (max-width: 900px) { .flota.f1 { left: 2%; } .flota.f2 { right: 2%; } }
+@media (max-width: 420px) { .flota { font-size: .8rem; padding: 9px 14px 9px 11px; } .flota.f1 { top: 14%; } }
+
+/* Selector por generación */
+
+/* Sección batería (diferencial) */
+.bateria { padding-block: clamp(64px, 8vw, 112px); background: var(--tinta); color: var(--blanco); }
+.bateria-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+.bateria h2 { color: var(--blanco); }
+.bateria .intro { color: #A1A1A6; max-width: 50ch; }
+.bateria .intro + .intro { margin-top: 14px; color: #D4D4D8; font-weight: 600; }
+.bateria .btn { margin-top: 32px; background: transparent; color: var(--blanco); border-color: rgba(255, 255, 255, .5); }
+.bateria .btn:hover { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
+.bat { margin: 0; padding: 44px 36px 32px; border-radius: 40px; background: #151517; border: 1px solid #2A2A2D; text-align: center; }
+.bat-fila { display: flex; align-items: center; justify-content: center; }
+.bat-cuerpo { position: relative; width: min(100%, 300px); height: 120px; padding: 9px; border: 7px solid var(--blanco); border-radius: 38px; }
+.bat-relleno { width: 90%; height: 100%; border-radius: 22px; background: linear-gradient(90deg, #E4E4E7, var(--blanco)); box-shadow: 0 0 40px rgba(255, 255, 255, .25); }
+.bat-punta { width: 9px; height: 40px; margin-left: 6px; border-radius: 0 6px 6px 0; background: var(--blanco); }
+.bat-pct { margin-top: 28px; font: 800 6.5rem/1 var(--f); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.bat-pct span { font-size: 2.6rem; letter-spacing: -.02em; color: #A1A1A6; margin-left: 4px; }
+.bat figcaption { margin-top: 12px; color: #8E8E93; font-size: .88rem; }
+@media (max-width: 860px) { .bateria-in { grid-template-columns: 1fr; gap: 40px; } .bat-pct { font-size: 5rem; } }
+
+/* Banda del grupo de ofertas */
+.banda { padding-block: clamp(40px, 6vw, 64px); background: var(--niebla); border-block: 1px solid var(--linea); }
+.banda-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; }
+.banda h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.banda .intro { max-width: 56ch; }
+.banda .btn.pri { background: var(--wa); border-color: var(--wa); color: #04210F; box-shadow: 0 8px 22px rgba(34, 197, 94, .35); }
+.banda .btn.pri:hover { background: #2FD56E; border-color: #2FD56E; }
+
+/* Precios con cifras alineadas */
+.precio, .price, .pr, .wa, .bat-pct { font-variant-numeric: tabular-nums; }

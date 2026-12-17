@@ -1,0 +1,19 @@
+/* ---------- Cookies ---------- */
+.ck { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 70; max-width: 720px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 20px; border-radius: var(--radio); background: var(--blanco); border: 1px solid var(--linea-2); box-shadow: 0 20px 60px rgba(11, 11, 12, .22); }
+.ck[hidden] { display: none; }
+.ck p { flex: 1 1 260px; color: var(--gris); font-size: .9rem; line-height: 1.5; }
+.ck-btns { display: flex; gap: 10px; }
+
+/* ---------- Botón flotante WhatsApp ---------- */
+.wa-fab { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 24px 0 18px; border-radius: 999px; text-decoration: none; color: #04210F; font: 700 .95rem var(--f); background: var(--wa); border: 0; box-shadow: 0 12px 30px rgba(11, 11, 12, .25), 0 0 0 4px rgba(255, 255, 255, .92); transition: transform .2s, background .2s; }
+.wa-fab:hover { transform: translateY(-2px); background: #2FD56E; }
+.ck:not([hidden]) ~ .wa-fab { bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 520px) {
+  .wa-fab { right: 12px; padding: 0 18px 0 14px; font-size: .88rem; }
+  .ck { left: 10px; right: 10px; bottom: 10px; }
+  .ck:not([hidden]) ~ .wa-fab { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
