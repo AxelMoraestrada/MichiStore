@@ -8,7 +8,8 @@ Construida con **HTML5**, **CSS3**, **JavaScript Vanilla (ES Modules)**, **Vite 
 
 ## Arquitectura del sistema
 
-<img width="2688" height="1512" alt="Arquitectura General del Sistema - Mich iStore" src="https://github.com/user-attachments/assets/8153f3f1-5bc1-4f87-b32d-47a236c6fb08" />
+<img width="864" height="1152" alt="image" src="https://github.com/user-attachments/assets/7f2af527-f494-4b09-a868-7243b7d15625" />
+
 
 ## Flujo operativo
 
