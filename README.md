@@ -8,7 +8,8 @@ Construida con **HTML5**, **CSS3**, **JavaScript Vanilla (ES Modules)**, **Vite 
 
 ## Arquitectura del sistema
 
-![Arquitectura General del Sistema - Mich iStore](./Arquitectura%20General%20del%20Sistema%20-%20Mich%20iStore.jpeg)
+<img width="2688" height="1512" alt="Arquitectura General del Sistema - Mich iStore" src="https://github.com/user-attachments/assets/8153f3f1-5bc1-4f87-b32d-47a236c6fb08" />
+
 
 El sistema se organiza en **cinco capas**:
 1. **Usuarios:** Clientes (navegador web) y Administrador (panel privado autenticado).
