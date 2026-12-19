@@ -8,7 +8,7 @@ Construida con **HTML5**, **CSS3**, **JavaScript Vanilla (ES Modules)**, **Vite 
 
 ## Arquitectura del sistema
 
-<img width="864" height="1152" alt="image" src="https://github.com/user-attachments/assets/7f2af527-f494-4b09-a868-7243b7d15625" />
+<img width="864" height="1152" alt="image" src="https://github.com/user-attachments/assets/61164bf5-5111-4f30-8874-23cf136d5168" />
 
 
 ## Flujo operativo
@@ -22,18 +22,18 @@ Mich iStore integra el recorrido completo del cliente y la gestión administrati
 5. El administrador inicia sesión de forma segura en el panel privado mediante Supabase Auth.
 6. Gestiona el inventario (CRUD) de productos, stock, precios, visibilidad y destacados en PostgreSQL.
 7. Sube fotografías de equipos y entregas a clientes en Supabase Storage (`bucket: productos`) asociando sus URLs públicas.
-8. Registra costos de importación, tipo de cambio, ventas y ganancias para el control financiero del negocio[cite: 27].
-<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/7e3f3e31-0239-4ffa-9c91-01351725380c" />
+8. Registra costos de importación, tipo de cambio, ventas, ganancias y **egresos independientes** (gastos extras del negocio como cargadores, publicidad, bolsas o flete) para el control financiero.
 
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/b0f3deda-08b4-4eb0-b871-56c5dec8b53c" />
 
 
 El sistema se organiza en **cinco capas**:
 1. **Usuarios:** Clientes (navegador web) y Administrador (panel privado autenticado).
-2. **Frontend / Presentación:** Aplicación web dividida en *Tienda Pública* (catálogo, destacados, detalle, visor de fotos y pedidos por WhatsApp) y *Panel Administrativo* (CRUD de productos, imágenes, stock, costos, ventas, ganancias y tipo de cambio).
+2. **Frontend / Presentación:** Aplicación web dividida en *Tienda Pública* (catálogo, destacados, detalle, visor de fotos y pedidos por WhatsApp) y *Panel Administrativo* (CRUD de productos, imágenes, stock, clientes, costos, ventas, ganancias, egresos y tipo de cambio).
 3. **Lógica de aplicación e integración:** Módulos en `src/` para inicialización de Supabase, consumo de API, cálculos financieros y generación de enlaces `wa.me`.
 4. **Backend como Servicio (Supabase):**
    - **Auth:** Autenticación y gestión de sesión del administrador.
-   - **Database (PostgreSQL):** Tablas `productos`, `costos` y `ajustes`.
+   - **Database (PostgreSQL):** Tablas `productos`, `costos`, `egresos` y `ajustes`.
    - **Storage:** Bucket `productos` para almacenamiento y URLs públicas de fotografías.
    - **Seguridad:** Variables de entorno y políticas RLS (Row Level Security).
 5. **Servicios externos y despliegue:** WhatsApp (`wa.me`), GitHub (control de versiones) y Vercel (hosting y CI/CD).
@@ -51,9 +51,8 @@ Copia `.env.example` a `.env` y completa tus credenciales:
 
 ```env
 VITE_WHATSAPP_NUMBER=519XXXXXXXX
-VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+VITE_SUPABASE_URL=[https://tu-proyecto.supabase.co](https://tu-proyecto.supabase.co)
 VITE_SUPABASE_ANON_KEY=tu_clave_publica_anon
-```
 
 *(En Vercel, configúralas en **Settings → Environment Variables**).*
 
@@ -93,18 +92,19 @@ npm run lint       # revisar el código con ESLint
 └── eslint.config.js
 ```
 
-## Gestión de catálogo, costos y ajustes
+## Gestión de catálogo, clientes, costos, egresos y ajustes
 
-El inventario se gestiona de forma dinámica desde el **Panel Administrativo** autenticado con Supabase Auth:
-- Crear, editar o eliminar iPhones (modelo, capacidad, color, batería, precio, stock, visibilidad y destacados).
-- Subir y eliminar fotografías directamente en Supabase Storage (`bucket: productos`).
-- Registrar costos y ventas para visualizar el resumen de ganancias.
-- Configurar el tipo de cambio y parámetros generales desde la tabla `ajustes`.
+El inventario y las finanzas se gestionan de forma dinámica desde el **Panel Administrativo** autenticado con Supabase Auth:
+- **Productos:** Crear, editar o eliminar iPhones (modelo, capacidad, color, batería, precio, stock, visibilidad y destacados).
+- **Clientes:** Gestionar la galería de fotos de entregas y clientes en Supabase Storage (`bucket: productos`).
+- **Costos y ventas:** Registrar costos de importación y ventas para visualizar el resumen de ganancias.
+- **Egresos:** Módulo independiente para registrar gastos extras del negocio (concepto, monto en S/ y fecha), con filtro por mes, edición directa en tabla, totalizador automático y exportación a Excel. No se suma ni se resta de la ganancia de Costos y ventas.
+- **Resumen y Ajustes:** Vista consolidada y configuración del tipo de cambio y parámetros generales desde la tabla `ajustes`.
 
 ## Configuración de Supabase (Backend)
 
 El proyecto espera la siguiente estructura en Supabase:
-- **Tablas PostgreSQL:** `productos`, `costos` y `ajustes`.
+- **Tablas PostgreSQL:** `productos`, `costos`, `egresos` y `ajustes`.
 - **Storage:** Un bucket público llamado `productos`.
 - **Seguridad (RLS):** Habilitar Row Level Security para permitir lectura pública del catálogo y restringir inserción, edición y borrado únicamente al administrador autenticado.
 
