@@ -107,3 +107,36 @@ export function csvCostos(filas) {
   });
   return [cab, ...lineas].map((l) => l.map(csv).join(",")).join("\r\n");
 }
+
+// ---------- Egresos (gastos extras) ----------
+
+/** "2026-12" → "2026-11" */
+export function mesAnterior(clave) {
+  const [anio, mes] = clave.split("-").map(Number);
+  const d = new Date(anio, mes - 2, 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+/** Agrupa los gastos por mes (el más reciente primero) y suma el total de cada mes y el general. */
+export function agruparEgresos(filas) {
+  const mapa = new Map();
+  for (const f of filas) {
+    const clave = claveMes(f.fecha);
+    if (!mapa.has(clave)) mapa.set(clave, { clave, nombre: nombreMes(clave), filas: [], cantidad: 0, total: 0 });
+    const mes = mapa.get(clave);
+    mes.filas.push(f);
+    mes.cantidad += 1;
+    mes.total = r2(mes.total + num(f.monto));
+  }
+  const meses = [...mapa.values()].sort((a, b) => b.clave.localeCompare(a.clave));
+  meses.forEach((m) => m.filas.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))));
+  return { meses, total: r2(meses.reduce((suma, m) => suma + m.total, 0)) };
+}
+
+/** Egresos como CSV (se abre en Excel). */
+export function csvEgresos(filas) {
+  const lineas = [...filas]
+    .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))
+    .map((f) => [fechaCorta(f.fecha), f.concepto, r2(num(f.monto))]);
+  return [["Fecha", "Concepto", "Monto (S/)"], ...lineas].map((l) => l.map(csv).join(",")).join("\r\n");
+}

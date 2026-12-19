@@ -3,6 +3,7 @@ import { apiReal } from "./api.js";
 import { montarProductos } from "./productos.js";
 import { montarClientes } from "./clientes.js";
 import { montarCostos } from "./costos.js";
+import { montarEgresos } from "./egresos.js";
 import { montarResumen } from "./resumen.js";
 import { montarAjustes } from "./ajustes.js";
 
@@ -13,6 +14,7 @@ const MODULOS = [
   { id: "productos", titulo: "Productos", ancho: false, icono: icono('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'), montar: (c) => montarProductos(c) },
   { id: "clientes", titulo: "Clientes", ancho: false, icono: icono('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.2.2 3.7 1.6 4.2 4"/>'), montar: (c) => montarClientes(c, apiReal) },
   { id: "costos", titulo: "Costos y ventas", ancho: true, icono: icono('<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>'), montar: (c) => montarCostos(c, apiReal) },
+  { id: "egresos", titulo: "Egresos", ancho: false, icono: icono('<rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.5 12h.01"/>'), montar: (c) => montarEgresos(c, apiReal) },
   { id: "resumen", titulo: "Resumen", ancho: true, icono: icono('<path d="M5 20V10M12 20V4M19 20v-7"/>'), montar: (c) => montarResumen(c, apiReal) },
   { id: "ajustes", titulo: "Ajustes", ancho: false, icono: icono('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'), montar: (c, usuario) => montarAjustes(c, apiReal, usuario) },
 ];

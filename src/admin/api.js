@@ -125,6 +125,35 @@ export async function eliminarCosto(id) {
   if (error) throw error;
 }
 
+// ---------- Egresos (gastos extras) ----------
+
+export async function listarEgresos() {
+  const sb = await cliente();
+  const { data, error } = await sb.from("egresos").select("*").order("fecha", { ascending: false }).order("creado", { ascending: false });
+  if (error) throw error;
+  return data;
+}
+
+export async function crearEgreso(datos) {
+  const sb = await cliente();
+  const { data, error } = await sb.from("egresos").insert(datos).select().single();
+  if (error) throw error;
+  return data;
+}
+
+export async function actualizarEgreso(id, campos) {
+  const sb = await cliente();
+  const { data, error } = await sb.from("egresos").update(campos).eq("id", id).select().single();
+  if (error) throw error;
+  return data;
+}
+
+export async function eliminarEgreso(id) {
+  const sb = await cliente();
+  const { error } = await sb.from("egresos").delete().eq("id", id);
+  if (error) throw error;
+}
+
 // ---------- Ajustes ----------
 
 /** Devuelve { tipo_cambio: 3.5, ... }. Si la tabla aún no existe, lanza el error de Supabase. */
@@ -144,5 +173,6 @@ export async function guardarAjuste(clave, valor) {
 /** Los módulos reciben la API por parámetro: así se pueden probar sin Supabase. */
 export const apiReal = {
   listarCostos, crearCosto, actualizarCosto, eliminarCosto, obtenerAjustes, guardarAjuste,
+  listarEgresos, crearEgreso, actualizarEgreso, eliminarEgreso,
   listarClientes, crearCliente, actualizarCliente, eliminarCliente, subirFoto, borrarFotos,
 };
